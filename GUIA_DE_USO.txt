@@ -1,0 +1,88 @@
+========================================================
+ Xml2Pdf-Circulo — Guia de uso
+========================================================
+
+QUE HACE
+--------
+Convierte respuestas XML del buro (Circulo de Credito) a PDF con el
+formato de "Reporte de Credito Consolidado". Procesa TODOS los XML que
+encuentre en la carpeta input/ y deja un PDF por cada uno en output/,
+con el mismo nombre.
+
+IMPORTANTE: esta version usa los datos REALES del XML tal cual vienen,
+sin enmascarar ni ficcionar nada (nombre, RFC, CURP, domicilio, etc.).
+No copies ni compartas esta carpeta fuera de un entorno ya autorizado
+para tratar ese dato.
+
+ESTRUCTURA DE LA CARPETA
+-------------------------
+Xml2Pdf-Circulo\
+  Xml2Pdf-Circulo.exe   <- el programa
+  input\                <- aqui pones los .xml que quieras convertir
+  output\               <- aqui aparecen los .pdf generados
+  .env                   <- configuracion opcional (ver mas abajo)
+  GUIA_DE_USO.txt        <- este archivo
+
+COMO USARLO
+-----------
+1. Copia dentro de la carpeta "input" todos los archivos .xml que
+   quieras convertir (puedes poner uno o cientos, no hay limite).
+
+2. Haz doble clic en "Xml2Pdf-Circulo.exe".
+
+3. Se abre una ventana negra (consola) que muestra el avance:
+
+   [nombre_archivo.xml] -> nombre_archivo.pdf ... OK  (93 cuentas, 84 consultas)
+
+4. Al terminar muestra un resumen:
+
+   Listo: 3 PDF generado(s), 0 con error, de 3 XML.
+
+5. Revisa la carpeta "output": ahi esta un .pdf por cada .xml que
+   procesaste, con el mismo nombre (respuesta.xml -> respuesta.pdf).
+
+6. Presiona ENTER (o cierra la ventana) para salir.
+
+7. Vuelve a correr el .exe las veces que quieras: si dejas nuevos
+   XML en input/, solo se procesan esos; los que ya tienen su PDF en
+   output/ se vuelven a generar (se sobrescribe el PDF anterior con
+   el mismo nombre).
+
+SI ALGO SALE MAL
+-----------------
+- "No hay archivos .xml en ...\input": no pusiste ningun XML ahi, o
+  los archivos no terminan en ".xml".
+
+- Un archivo específico marca "ERROR" en la consola: el XML de ese
+  archivo no tiene el formato esperado (por ejemplo, el buro reporta
+  que no encontró expediente para esa persona). Los demás XML de la
+  carpeta se siguen procesando normalmente; solo ese archivo falla.
+  El detalle técnico del error se imprime debajo, en la consola.
+
+- Windows / el antivirus bloquea el .exe al abrirlo por primera vez
+  ("Windows protegió su PC"): es normal en ejecutables sin firma
+  digital. Haz clic en "Más información" y luego "Ejecutar de todas
+  formas".
+
+CONFIGURACION OPCIONAL (.env)
+------------------------------
+El archivo ".env" que viene junto al .exe se puede editar con el Bloc de
+notas:
+
+  CDC_INPUT_DIR=input        -> de donde lee los .xml (puedes poner otra
+                                 carpeta, relativa o con ruta completa,
+                                 ej. CDC_INPUT_DIR=C:\Consultas\entrada)
+  CDC_OUTPUT_DIR=output      -> donde deja los .pdf (mismo criterio)
+
+  CDC_PAUSAR_AL_TERMINAR=1   -> siempre espera un ENTER antes de cerrarse
+                                 (el valor por default aqui)
+  CDC_PAUSAR_AL_TERMINAR=0   -> nunca espera, la ventana se cierra sola
+  (borrar una linea) -> esa opcion vuelve a su comportamiento por default
+
+NOTAS
+-----
+- No hace falta tener Python instalado: el .exe ya trae todo lo
+  necesario.
+- No muevas el .exe fuera de esta carpeta sin las subcarpetas
+  input/ y output/, o las volverá a crear vacías en la nueva
+  ubicación y no encontrará tus XML.

@@ -1,0 +1,19 @@
+# XML de entrada y PDF/artefactos de salida — contienen datos reales de
+# personas (nombre, RFC, CURP, domicilio, historial crediticio). Nunca
+# deben versionarse.
+input/
+output/
+
+# Configuración local (por ahora solo trae CDC_PAUSAR_AL_TERMINAR, pero se
+# ignora por si más adelante se le agregan valores sensibles)
+.env
+
+# Entorno virtual de Python
+venv/
+
+# Artefactos de la compilación a .exe (se regeneran con build_exe.bat)
+build/
+*.spec
+
+# El ejecutable compilado — se regenera con build_exe.bat, no se sube a git
+Xml2Pdf-Circulo.exe
